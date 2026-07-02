@@ -1,0 +1,22 @@
+services:
+  afs:
+    build: .
+    ports:
+      - "8788:8788"
+    environment:
+      - APP_NAME=${APP_NAME:-PumpSathi}
+      - PORT=8788
+      - DB_FILE=/app/data/afs.db
+      - JWT_SECRET=${JWT_SECRET:-please-change-this-in-production}
+      - OWNER_MOBILE=${OWNER_MOBILE:-9999999999}
+      - OWNER_PASSWORD=${OWNER_PASSWORD:-admin123}
+      - OWNER_FIRM_NAME=${OWNER_FIRM_NAME:-Aditya Filling Station}
+      # WhatsApp (Meta Cloud API) — leave blank for preview mode
+      - WA_PROVIDER=${WA_PROVIDER:-meta}
+      - WA_TOKEN=${WA_TOKEN:-}
+      - WA_PHONE_ID=${WA_PHONE_ID:-}
+    volumes:
+      - afs-data:/app/data
+    restart: unless-stopped
+volumes:
+  afs-data:

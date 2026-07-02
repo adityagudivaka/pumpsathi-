@@ -1,0 +1,37 @@
+# Render Blueprint — deploy PumpSathi as a Docker web service.
+# In Render: New ▸ Blueprint ▸ connect this repo. It reads this file.
+# NOTE: the persistent disk (for the SQLite database) requires a paid
+# instance type. On the free plan remove the `disk:` block — but data
+# then resets on each deploy/restart, so use a paid plan for real use.
+services:
+  - type: web
+    name: pumpsathi
+    runtime: docker
+    plan: starter            # $7/mo, supports a persistent disk. Use `free` to trial (no disk).
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_NAME
+        value: PumpSathi
+      - key: DB_FILE
+        value: /app/data/afs.db
+      - key: JWT_SECRET
+        generateValue: true   # Render generates a strong secret automatically
+      - key: OWNER_MOBILE
+        sync: false           # you enter these in the dashboard on first deploy
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: OWNER_FIRM_NAME
+        sync: false
+      # WhatsApp (optional — leave blank for preview mode, fill later to go live)
+      - key: WA_PROVIDER
+        value: meta
+      - key: WA_TOKEN
+        sync: false
+      - key: WA_PHONE_ID
+        sync: false
+    disk:
+      name: pumpsathi-data
+      mountPath: /app/data
+      sizeGB: 1

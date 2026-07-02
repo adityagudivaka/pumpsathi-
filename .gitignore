@@ -2,3 +2,7 @@ node_modules/
 data/
 *.log
 .env
+cloudflared.exe
+cloudflared
+tunnel.log
+server.log
